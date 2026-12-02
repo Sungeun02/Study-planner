@@ -165,17 +165,14 @@ const TimerScreen = () => {
   // 과목 선택 및 타이머 시작
   const handleStartCourse = (course) => {
     if (isRunning && currentSubject?.id === course.id) return;
-
     if (isRunning && currentSubject?.id !== course.id) {
       Alert.alert("알림", "현재 측정 중인 과목을 먼저 정지해주세요.");
       return;
     }
-    
     if (!isRunning) {
         setSeconds(0);
         startTimeRef.current = Date.now(); 
     }
-    
     setCurrentSubject(course);
     setIsRunning(true);
   };

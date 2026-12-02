@@ -41,3 +41,36 @@ app-example
 # generated native folders
 /ios
 /android
+
+# ── 아래는 GitHub 템플릿(개인프로젝트)에서 합친 것 ──
+
+# 비밀 (절대 올리지 않기)
+.env
+.env.*
+!.env.example
+*serviceAccount*.json
+google-services.json
+GoogleService-Info.plist
+*.keystore
+
+# 발표·제출 자료 (GitHub에 안 올림, 따로 백업)
+*.mp4
+*.MP4
+*.mov
+*.MOV
+*.zip
+*.pdf
+
+# 앱 빌드 결과
+build/
+*.apk
+*.aab
+
+# 로그
+*.log
+
+# 개인 설정·OS
+CLAUDE.local.md
+.claude/settings.local.json
+Thumbs.db
+desktop.ini

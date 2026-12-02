@@ -101,10 +101,33 @@ export const PlanProvider = ({ children }) => {
     return [year, month, day].join('-');
   };
 
-  // 과목 추가: 자동으로 색상 할당
+  // 과목 추가: 마지막 과목의 색상을 기준으로 다음 색상 자동 할당
   const addCourse = (title) => {
-    const colorIndex = courses.length % theme.pastelPalette.length;
-    const newCourse = { id: Date.now().toString(), title, color: theme.pastelPalette[colorIndex], completed: false };
+    let nextColorIndex = 0;
+
+    // 마지막 과목이 있으면 그 색상의 다음 색상을 선택
+    if (courses.length > 0) {
+      const lastCourse = courses[courses.length - 1];
+      const lastColorIndex = theme.pastelPalette.indexOf(lastCourse.color);
+
+      // 색상을 찾았다면 그 다음 순서, 못 찾았다면(혹시 모를 오류 대비) 개수 기준
+      if (lastColorIndex !== -1) {
+        nextColorIndex = (lastColorIndex + 1) % theme.pastelPalette.length;
+      } else {
+        nextColorIndex = courses.length % theme.pastelPalette.length;
+      }
+    } else {
+      // 과목이 없으면 첫 번째 색상 사용
+      nextColorIndex = 0;
+    }
+
+    const newCourse = { 
+      id: Date.now().toString(), 
+      title, 
+      color: theme.pastelPalette[nextColorIndex], 
+      completed: false 
+    };
+
     const nextCourses = [...courses, newCourse];
     setCourses(nextCourses);
     saveData(nextCourses, logs); 
