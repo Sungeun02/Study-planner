@@ -266,6 +266,7 @@ const Home = () => {
     });
   };
 
+  // 진행률 바
   const { completedCourses, progressPercent } = useMemo(() => {
     const total = courses.length;
     const completed = courses.filter(c => c.completed).length;
